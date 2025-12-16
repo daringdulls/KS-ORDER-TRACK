@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kingsports Order Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page-bg">
+    <div class="card" id="mainCard">
+      <header class="card-header">
+        <div class="logo-container">
+          <img src="https://i.postimg.cc/3RcdyW40/logo.png" alt="Kingsports logo" class="logo-img">
+        </div>
+        <div class="title-box">
+          <h1>Kingsports Order Form</h1>
+          <div class="subtitle">Sublimation printing order request</div>
+        </div>
+        <div class="step-indicator">
+          <div class="step active" data-step="1">1. Info</div>
+          <div class="step" data-step="2">2. Items</div>
+          <div class="step" data-step="3">3. Review</div>
+        </div>
+      </header>
+
+      <main class="card-body">
+        <form id="orderForm" onsubmit="return false;">
+
+          <!-- STEP 1: INFO -->
+          <section id="step-1" class="wizard-step active">
+            <div class="step-header">
+              <h2>Order Information</h2>
+              <p>Please provide the general details for your order.</p>
+            </div>
+
+            <div class="info-grid">
+              <div class="field">
+                <label for="teamName">Team Name <span class="required">*</span></label>
+                <input id="teamName" type="text" placeholder="e.g. Southport Eagles" required />
+                <div class="hint">Enter the team or club name.</div>
+              </div>
+
+              <div class="field">
+                <label for="contactNumber">Contact Number <span class="required">*</span></label>
+                <input id="contactNumber" type="text" placeholder="e.g. +1 555 0123" required />
+              </div>
+
+              <div class="field">
+                <label for="island">Island</label>
+                <input id="island" type="text" placeholder="e.g. North Island" />
+              </div>
+
+              <div class="field">
+                <label for="tournamentType">Tournament Type</label>
+                <input id="tournamentType" type="text" placeholder="e.g. Cup, League" />
+              </div>
+
+              <div class="field">
+                <label for="tournamentName">Tournament Name</label>
+                <input id="tournamentName" type="text" placeholder="e.g. Annual Summer Cup" />
+              </div>
+
+              <div class="field">
+                <label for="tournamentStartDate">Tournament Start Date</label>
+                <input id="tournamentStartDate" type="date" />
+              </div>
+
+              <div class="field full">
+                <label for="expectedDeliveryDate">Expected Delivery Date <span class="required">*</span></label>
+                <input id="expectedDeliveryDate" type="date" required />
+              </div>
+            </div>
+
+            <div class="section-header">
+              <h3>Fabric, Neck & Print Options</h3>
+              <button id="viewSizeChart" type="button" class="link-btn">View Size Chart</button>
+            </div>
+
+            <div class="options-grid">
+              <div class="option-col">
+                <label for="fabricSelect">Fabric <span class="hint">(Multi-select)</span></label>
+                <select id="fabricSelect" multiple class="styled-select"></select>
+                <div id="fabricPreview" class="preview-box">
+                  <span class="text-muted">Preview</span>
+                </div>
+                <img id="fabricImagePreview" class="fabric-image-preview hidden" alt="Fabric Preview" />
+              </div>
+
+              <div class="option-col">
+                <label for="neckSelect">Neck Type <span class="hint">(Multi-select)</span></label>
+                <select id="neckSelect" multiple class="styled-select"></select>
+                <div id="neckPreview" class="preview-box">
+                  <span class="text-muted">Preview</span>
+                </div>
+              </div>
+
+              <div class="option-col">
+                <label for="printCutSelect">Print Cut <span class="hint">(Multi-select)</span></label>
+                <select id="printCutSelect" multiple class="styled-select"></select>
+                <div id="printCutPreview" class="preview-box">
+                  <span class="text-muted">Preview</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wizard-actions right">
+              <button type="button" class="btn-primary next-step" data-next="2">Next: Order Items &rarr;</button>
+            </div>
+          </section>
+
+          <!-- STEP 2: ITEMS -->
+          <section id="step-2" class="wizard-step hidden">
+            <div class="step-header">
+              <h2>Order Items</h2>
+              <p>Add players, officials, and other items to your order.</p>
+            </div>
+
+            <div class="sections-list">
+              <!-- Player Section -->
+              <div class="collapsible" data-section="Player">
+                <div class="collapsible-header">
+                  <div class="collapsible-title">Player Section</div>
+                  <button type="button" class="toggle-btn">−</button>
+                </div>
+                <div class="collapsible-body">
+                  <div class="table-wrap">
+                    <table class="items-table" data-section="Player">
+                      <thead>
+                        <tr>
+                          <th class="sl-col">#</th>
+                          <th class="name-col">Name</th>
+                          <th class="no-col">No</th>
+                          <th class="size-col">Size</th>
+                          <th class="type-col">Type</th>
+                          <th class="sleeve-col">Sleeve</th>
+                          <th class="shorts-col">Shorts</th>
+                          <th class="neck-col">Neck</th>
+                          <th class="gk-col">GK</th>
+                          <th class="remarks-col">Remarks</th>
+                          <th class="action-col"></th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="section-actions">
+                    <button type="button" class="add-row-btn" data-section="Player">+ Add Player</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Officials Section -->
+              <div class="collapsible" data-section="Officials">
+                <div class="collapsible-header">
+                  <div class="collapsible-title">Officials Section</div>
+                  <button type="button" class="toggle-btn">−</button>
+                </div>
+                <div class="collapsible-body">
+                  <div class="table-wrap">
+                    <table class="items-table" data-section="Officials">
+                      <thead>
+                        <tr>
+                          <th class="sl-col">#</th>
+                          <th class="name-col">Name</th>
+                          <th class="no-col">No</th>
+                          <th class="size-col">Size</th>
+                          <th class="type-col">Type</th>
+                          <th class="sleeve-col">Sleeve</th>
+                          <th class="shorts-col">Shorts</th>
+                          <th class="neck-col">Neck</th>
+                          <th class="gk-col">GK</th>
+                          <th class="remarks-col">Remarks</th>
+                          <th class="action-col"></th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="section-actions">
+                    <button type="button" class="add-row-btn" data-section="Officials">+ Add Official</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corporate Section -->
+              <div class="collapsible" data-section="Corporate/Uniforms">
+                <div class="collapsible-header">
+                  <div class="collapsible-title">Corporate / Uniforms Section</div>
+                  <button type="button" class="toggle-btn">−</button>
+                </div>
+                <div class="collapsible-body">
+                  <div class="table-wrap">
+                    <table class="items-table" data-section="Corporate/Uniforms">
+                      <thead>
+                        <tr>
+                          <th class="sl-col">#</th>
+                          <th class="name-col">Name</th>
+                          <th class="no-col">No</th>
+                          <th class="size-col">Size</th>
+                          <th class="type-col">Type</th>
+                          <th class="sleeve-col">Sleeve</th>
+                          <th class="shorts-col">Shorts</th>
+                          <th class="neck-col">Neck</th>
+                          <th class="gk-col">GK</th>
+                          <th class="remarks-col">Remarks</th>
+                          <th class="action-col"></th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="section-actions">
+                    <button type="button" class="add-row-btn" data-section="Corporate/Uniforms">+ Add Corporate</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Supporters Section -->
+              <div class="collapsible" data-section="Supporters">
+                <div class="collapsible-header">
+                  <div class="collapsible-title">Supporters Section</div>
+                  <button type="button" class="toggle-btn">−</button>
+                </div>
+                <div class="collapsible-body">
+                  <div class="table-wrap">
+                    <table class="items-table" data-section="Supporters">
+                      <thead>
+                        <tr>
+                          <th class="sl-col">#</th>
+                          <th class="name-col">Name</th>
+                          <th class="no-col">No</th>
+                          <th class="size-col">Size</th>
+                          <th class="type-col">Type</th>
+                          <th class="sleeve-col">Sleeve</th>
+                          <th class="shorts-col">Shorts</th>
+                          <th class="neck-col">Neck</th>
+                          <th class="gk-col">GK</th>
+                          <th class="remarks-col">Remarks</th>
+                          <th class="action-col"></th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="section-actions">
+                    <button type="button" class="add-row-btn" data-section="Supporters">+ Add Supporter</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Extra Items Section -->
+              <div class="collapsible" data-section="Extra Items">
+                <div class="collapsible-header">
+                  <div class="collapsible-title">Extra Items (Socks, Bibs, etc.)</div>
+                  <button type="button" class="toggle-btn">−</button>
+                </div>
+                <div class="collapsible-body">
+                  <div class="table-wrap">
+                    <table class="items-table" data-section="Extra Items">
+                      <thead>
+                        <tr>
+                          <th class="sl-col">#</th>
+                          <th style="width: 200px;">Item Type</th>
+                          <th style="width: 100px;">Quantity</th>
+                          <th style="width: 100px;">Size</th>
+                          <th>Remarks</th>
+                          <th class="action-col"></th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="section-actions">
+                    <button type="button" class="add-row-btn" data-section="Extra Items">+ Add Extra Item</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-secondary prev-step" data-prev="1">&larr; Back</button>
+              <button type="button" class="btn-primary next-step" data-next="3">Next: Review & Submit &rarr;</button>
+            </div>
+          </section>
+
+          <!-- STEP 3: REVIEW -->
+          <section id="step-3" class="wizard-step hidden">
+            <div class="step-header">
+              <h2>Review Order</h2>
+              <p>Please review your order details before submitting.</p>
+            </div>
+
+            <div class="summary-card">
+              <h3>Order Summary</h3>
+              <div id="liveTotals" class="summary-grid">
+                <div class="summary-item">
+                  <span class="label">Total Items</span>
+                  <span class="value" id="totalItems">0</span>
+                </div>
+                <div class="summary-item">
+                  <span class="label">Total Shorts</span>
+                  <span class="value" id="totalShorts">0</span>
+                </div>
+                <div class="summary-item">
+                  <span class="label">Total Goalkeepers</span>
+                  <span class="value" id="totalGK">0</span>
+                </div>
+              </div>
+              <div class="size-breakdown">
+                <h4>Size Breakdown</h4>
+                <div id="sizeBreakdown" class="breakdown-tags">-</div>
+              </div>
+            </div>
+
+            <div class="terms-box">
+              <h4>Terms and Conditions</h4>
+              <textarea id="termsText" readonly></textarea>
+              <div class="agree-row">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="agreeTerms" />
+                  <span class="checkmark"></span>
+                  I agree to the terms and conditions
+                </label>
+              </div>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-secondary prev-step" data-prev="2">&larr; Back</button>
+              <button type="button" id="submitOrderBtn" class="btn-success">Submit Order</button>
+            </div>
+
+            <div id="submitStatus" class="submit-status"></div>
+            <div id="submitResult" class="submit-result"></div>
+          </section>
+
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "kingsports-order-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "description": "Wrapper package.json so npm start works from the project root (starts backend/server.js)",
+  "license": "MIT"
+}

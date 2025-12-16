@@ -1,0 +1,20 @@
+{
+  "name": "kingsports-order-app-backend",
+  "version": "1.0.0",
+  "description": "Backend for Kingsports order form",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "*",
+    "cors": "*",
+    "express": "*",
+    "uuid": "*",
+    "multer": "*",
+    "pdfkit": "*",
+    "exceljs": "*"
+  }
+}
